@@ -680,7 +680,7 @@
         </div>
         <div class="login-divider"></div>
         <div class="login-title">🔒 الدخول إلى النظام</div>
-        <input type="password" id="loginPassword" name="fondant_access_key" class="login-input" placeholder="•••••" autocomplete="new-password" inputmode="numeric" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="كلمة المرور" maxlength="10" tabindex="0" autofocus onpointerdown="this.disabled=false;this.readOnly=false;this.focus();">
+        <input type="password" id="loginPassword" name="fondant_access_key" class="login-input" placeholder="•••••" autocomplete="new-password" inputmode="numeric" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="كلمة المرور" maxlength="10" tabindex="0">
         <div id="loginError" class="login-error"></div>
         <button id="loginBtn" class="login-btn" onclick="doLogin()">🔓 دخول</button>
         <div class="login-footer">FONDANT CHOCO © نظام إدارة الفواتير</div>
@@ -6266,8 +6266,8 @@
         field.setAttribute('aria-label', 'كلمة المرور');
 
         // النقر على الحقل أو مساحة بطاقة الدخول يضع المؤشر مباشرة في خانة كلمة المرور.
-        field.addEventListener('pointerdown', focusField);
-        field.addEventListener('mousedown', focusField);
+        field.addEventListener('pointerdown', function () { field.disabled = false; field.readOnly = false; });
+        field.addEventListener('mousedown', function () { field.disabled = false; field.readOnly = false; });
         field.addEventListener('touchstart', focusField, { passive: true });
         field.addEventListener('click', focusField);
         if (card) card.addEventListener('pointerdown', function (event) {
@@ -6283,38 +6283,13 @@
             if (!field.value && isVisible()) focusField();
         }, true);
 
-        // احتياط مستقل: عند ظهور شاشة الدخول، تُوجّه الأحرف والأرقام إلى كلمة المرور إذا كان التركيز خارج الحقل.
-        document.addEventListener('keydown', function (event) {
-            if (!isVisible() || event.target === field || event.ctrlKey || event.metaKey || event.altKey) return;
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                if (typeof window.doLogin === 'function') window.doLogin();
-                return;
-            }
-            if (event.key === 'Backspace') {
-                event.preventDefault();
-                field.value = field.value.slice(0, -1);
-                focusField();
-                return;
-            }
-            if (event.key && event.key.length === 1) {
-                event.preventDefault();
-                if (field.value.length < (field.maxLength || 10)) {
-                    field.value += event.key;
-                    field.dispatchEvent(new Event('input', { bubbles: true }));
-                }
-                focusField();
-            }
-        }, true);
-
-        // يمنع انتقال المؤشر إلى نموذج الفاتورة خلف شاشة الدخول.
-        document.addEventListener('focusin', function (event) {
-            if (isVisible() && !overlay.contains(event.target)) focusField();
-        }, true);
+        // لا نلتقط لوحة المفاتيح على مستوى document ولا نفرض التركيز خارج حقل كلمة المرور.
+        // شاشة الدخول تغطي الصفحة، لذلك يكفي التعامل مع الحقل نفسه فقط؛ هذا يمنع حجب
+        // الكتابة في عناصر أخرى أو في صفحات/مكونات مضمنة داخل المتصفح.
 
         setTimeout(focusField, 0);
         setTimeout(focusField, 250);
-        window.addEventListener('pageshow', focusField);
+        // لا نعيد خطف التركيز عند العودة إلى الصفحة؛ يظل التركيز بيد المستخدم.
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootFondantLogin, { once: true });
     else bootFondantLogin();
