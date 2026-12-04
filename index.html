@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" sizes="167x167" href="https://i.postimg.cc/WbJw6TdV/Orig-LOGO-Square.jpg">
   <meta name="apple-mobile-web-app-title" content="FC Sales">
   <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="application-name" content="Fondant Choco Sales">
   <title>Fondant Choco | فواتير المبيعات</title>
@@ -260,7 +261,7 @@
     <form id="firebaseLoginForm" autocomplete="on">
       <label for="firebaseUserSelect">اسم المستخدم</label>
       <select id="firebaseUserSelect" autocomplete="username" required>
-        <option value="admin@fc-dailyinv.firebaseapp.com">Admin</option>
+        <option value="admin@fcdailyinv.firebaseapp.com">Admin</option>
       </select>
       <label for="firebasePassword">كلمة المرور</label>
       <input id="firebasePassword" type="password" autocomplete="current-password" placeholder="كلمة مرور الحساب" required>
@@ -460,12 +461,12 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWith
 import { getFirestore, collection, doc, getDoc, getDocs, onSnapshot, setDoc, deleteDoc, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyClBqx3zzCPkvn3TrbMI-K5G2h_rKJ2yU",
-  authDomain: "fc-dailyinv.firebaseapp.com",
-  projectId: "fc-dailyinv",
-  storageBucket: "fc-dailyinv.firebasestorage.app",
-  messagingSenderId: "891861159945",
-  appId: "1:891861159945:web:8fa981a345525395e8a8d8"
+  apiKey: "AIzaSyBdgeohLXmTO345P8I2H9H0X2vlFGa_YnE",
+  authDomain: "fcdailyinv.firebaseapp.com",
+  projectId: "fcdailyinv",
+  storageBucket: "fcdailyinv.firebasestorage.app",
+  messagingSenderId: "631490316035",
+  appId: "1:631490316035:web:adf779b3e90d5ac9b38b36"
 };
 const firebaseApp = initializeApp(firebaseConfig);
 const firebaseAuth = getAuth(firebaseApp);
@@ -570,7 +571,7 @@ const userProvisioningAuth = getAuth(userProvisioningApp);
   const ACCESS_COLLECTION = 'fc_sales_access';
   const USERS_COLLECTION = 'fc_sales_users';
   const LOGIN_DIRECTORY_COLLECTION = 'fc_sales_login_directory';
-  const ADMIN_EMAIL = 'admin@fc-dailyinv.firebaseapp.com';
+  const ADMIN_EMAIL = 'admin@fcdailyinv.firebaseapp.com';
   const metaRef = () => doc(firestore, META_COLLECTION, 'main');
   const accessRef = uid => doc(firestore, ACCESS_COLLECTION, String(uid));
   const userDirectoryRef = uid => doc(firestore, USERS_COLLECTION, String(uid));
@@ -594,7 +595,7 @@ const userProvisioningAuth = getAuth(userProvisioningApp);
     if(code.includes('unauthorized-domain'))return 'أضف نطاق الموقع إلى Authorized domains في إعدادات Firebase Authentication.';
     if(code.includes('too-many-requests'))return 'تم إيقاف محاولات الدخول مؤقتاً. حاول لاحقاً.';
     if(code.includes('network-request-failed'))return 'تعذر الاتصال بالإنترنت. تحقق من الشبكة ثم أعد المحاولة.';
-    if(code.includes('api-key-not-valid')||code.includes('invalid-api-key')||code.includes('api-key-not-valid'))return 'مفتاح Firebase API غير صالح أو لا يطابق مشروع fc-dailyinv. افتح Firebase Console ← Project settings ← General ← Your apps ← تطبيق الويب، ثم انسخ firebaseConfig الجديد كاملاً واستبدل به إعدادات الملف. تحقق أيضاً من أن المفتاح لم يُحذف من Google Cloud Console وأن قيوده تسمح بـ Identity Toolkit API وToken Service API.';
+    if(code.includes('api-key-not-valid')||code.includes('invalid-api-key')||code.includes('api-key-not-valid'))return 'مفتاح Firebase API غير صالح أو لا يطابق مشروع fcdailyinv. افتح Firebase Console ← Project settings ← General ← Your apps ← تطبيق الويب، ثم انسخ firebaseConfig الجديد كاملاً واستبدل به إعدادات الملف. تحقق أيضاً من أن المفتاح لم يُحذف من Google Cloud Console وأن قيوده تسمح بـ Identity Toolkit API وToken Service API.';
     if(code.includes('permission-denied'))return 'تم تسجيل الدخول، لكن قواعد Firestore لا تسمح بالوصول. راجع قواعد الأمان في Firebase.';
     if(code.includes('unavailable'))return 'خدمة Firebase غير متاحة حالياً. سيبقى الحفظ المحلي فعالاً.';
     return `تعذر إكمال العملية (${code||'Firebase'}). راجع إعدادات Firebase.`;
